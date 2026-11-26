@@ -16,3 +16,6 @@ Thumbs.db
 
 # Logs
 *.log
+.env
+server/.env
+node_modules/

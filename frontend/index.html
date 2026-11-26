@@ -67,9 +67,17 @@
                 </div>
 
                 <div class="topbar-right">
-                    <span class="status-indicator"></span>
-                    <span>System Dashboard</span>
-                </div>
+    <span class="status-indicator"></span>
+    <span>System Dashboard</span>
+
+    <button class="secondary-btn" id="adminLoginBtn">
+        Admin Login
+    </button>
+
+    <button class="secondary-btn" id="adminLogoutBtn" hidden>
+        Logout
+    </button>
+</div>
 
             </header>
 
@@ -234,7 +242,43 @@
 
     </div>
 
-        <!-- Student form modal (replaces browser prompt dialogs) -->
+        <!-- Admin Login Modal -->
+<div class="modal-overlay" id="adminLoginModal" aria-hidden="true">
+    <section class="student-modal" role="dialog" aria-modal="true">
+        <div class="modal-heading">
+            <div>
+                <span class="modal-eyebrow">ADMIN ACCESS</span>
+                <h2>Admin Login</h2>
+                <p>Enter your administrator password.</p>
+            </div>
+            <button type="button" class="modal-close" id="closeAdminLogin">&times;</button>
+        </div>
+
+        <form id="adminLoginForm">
+            <label>
+                Admin Password
+                <input
+                    type="password"
+                    id="adminPassword"
+                    placeholder="Enter admin password"
+                    required
+                >
+            </label>
+
+            <p class="modal-error" id="adminLoginError" role="alert"></p>
+
+            <div class="modal-actions">
+                <button type="button" class="modal-cancel" id="cancelAdminLogin">
+                    Cancel
+                </button>
+                <button type="submit" class="modal-save" id="submitAdminLogin">
+                    Login
+                </button>
+            </div>
+        </form>
+    </section>
+</div>
+<!-- Student form modal (replaces browser prompt dialogs) -->
         <div class="modal-overlay" id="studentModal" aria-hidden="true">
             <section class="student-modal" role="dialog" aria-modal="true" aria-labelledby="studentModalTitle">
                 <div class="modal-heading">

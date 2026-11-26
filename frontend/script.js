@@ -4,7 +4,7 @@
 // Frontend JavaScript
 // =====================================
 
-const API_URL = "http://localhost:8080/api";
+const API_URL = "http://localhost:3000/api";
 
 // HTML Elements
 const totalStudents = document.getElementById("totalStudents");
@@ -23,6 +23,127 @@ const recordCount = document.getElementById("recordCount");
 
 // Store student records
 let students = [];
+// =====================================
+// ADMIN AUTHENTICATION
+// =====================================
+
+let adminToken = sessionStorage.getItem("studentHubAdminToken");
+
+const adminLoginBtn = document.getElementById("adminLoginBtn");
+const adminLogoutBtn = document.getElementById("adminLogoutBtn");
+const adminLoginModal = document.getElementById("adminLoginModal");
+const adminLoginForm = document.getElementById("adminLoginForm");
+const adminPassword = document.getElementById("adminPassword");
+const adminLoginError = document.getElementById("adminLoginError");
+
+// Show or hide admin controls
+function updateAdminUI() {
+    const isAdmin = Boolean(adminToken);
+
+    adminLoginBtn.hidden = isAdmin;
+    adminLogoutBtn.hidden = !isAdmin;
+    addStudentBtn.hidden = !isAdmin;
+}
+
+// Open login window
+function openAdminLogin() {
+    adminLoginError.textContent = "";
+    adminPassword.value = "";
+    adminLoginModal.classList.add("is-open");
+    adminLoginModal.setAttribute("aria-hidden", "false");
+    adminPassword.focus();
+}
+
+// Close login window
+function closeAdminLogin() {
+    adminLoginModal.classList.remove("is-open");
+    adminLoginModal.setAttribute("aria-hidden", "true");
+}
+
+adminLoginBtn.addEventListener("click", openAdminLogin);
+
+document.getElementById("closeAdminLogin")
+    .addEventListener("click", closeAdminLogin);
+
+document.getElementById("cancelAdminLogin")
+    .addEventListener("click", closeAdminLogin);
+
+// Admin login
+adminLoginForm.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    try {
+        const response = await fetch(`${API_URL}/login`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                password: adminPassword.value
+            })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || result.status !== "success") {
+            throw new Error(result.message || "Login failed");
+        }
+
+        adminToken = result.token;
+
+        sessionStorage.setItem(
+            "studentHubAdminToken",
+            adminToken
+        );
+
+        closeAdminLogin();
+        updateAdminUI();
+        filterStudents();
+        showToast("Admin login successful");
+
+    } catch (error) {
+        adminLoginError.textContent = error.message;
+    }
+});
+
+// Admin logout
+adminLogoutBtn.addEventListener("click", () => {
+    adminToken = null;
+
+    sessionStorage.removeItem("studentHubAdminToken");
+
+    updateAdminUI();
+    filterStudents();
+
+    showToast("Logged out successfully");
+});
+
+async function submitStudent(method, student) {
+    const response = await fetch(`${API_URL}/students`, {
+        method,
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${adminToken}`
+        },
+        body: JSON.stringify(student)
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || result.status !== "success") {
+        if (response.status === 401) {
+            adminToken = null;
+            sessionStorage.removeItem("studentHubAdminToken");
+            updateAdminUI();
+        }
+
+        throw new Error(result.message || "The operation failed");
+    }
+
+    closeStudentModal();
+    await loadStudents();
+    showToast(result.message || "Student record saved successfully");
+}
 
 
 // =====================================
@@ -290,9 +411,11 @@ function displayStudents(records) {
             )}</td>
 
             <td>
-                <button class="secondary-btn edit-student" data-roll="${escapeHTML(student.rollNo)}">Edit</button>
-                <button class="secondary-btn delete-student" data-roll="${escapeHTML(student.rollNo)}">Delete</button>
-            </td>
+    ${adminToken ? `
+        <button class="secondary-btn edit-student" data-roll="${escapeHTML(student.rollNo)}">Edit</button>
+        <button class="secondary-btn delete-student" data-roll="${escapeHTML(student.rollNo)}">Delete</button>
+    ` : "Admin only"}
+</td>
         `;
 
         studentTableBody.appendChild(row);
@@ -370,10 +493,26 @@ document.addEventListener("keydown", event => { if (event.key === "Escape" && st
 
 async function submitStudent(method, student) {
     const response = await fetch(`${API_URL}/students`, {
-        method, headers: { "Content-Type": "application/json" }, body: JSON.stringify(student)
+        method,
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${adminToken}`
+        },
+        body: JSON.stringify(student)
     });
+
     const result = await response.json();
-    if (!response.ok || result.status !== "success") throw new Error(result.message || "The operation failed");
+
+    if (!response.ok || result.status !== "success") {
+        if (response.status === 401) {
+            adminToken = null;
+            sessionStorage.removeItem("studentHubAdminToken");
+            updateAdminUI();
+        }
+
+        throw new Error(result.message || "The operation failed");
+    }
+
     closeStudentModal();
     await loadStudents();
     showToast(result.message || "Student record saved successfully");
@@ -415,7 +554,12 @@ studentTableBody.addEventListener("click", async event => {
         const rollNo = deleteButton.dataset.roll;
         if (!window.confirm(`Delete student ${rollNo}? This permanently changes student.dat.`)) return;
         try {
-            const response = await fetch(`${API_URL}/students?rollNo=${encodeURIComponent(rollNo)}`, { method: "DELETE" });
+            const response = await fetch(`${API_URL}/students?rollNo=${encodeURIComponent(rollNo)}`, {
+    method: "DELETE",
+    headers: {
+        "Authorization": `Bearer ${adminToken}`
+    }
+});
             const result = await response.json();
             if (!response.ok || result.status !== "success") throw new Error(result.message || "Delete failed");
             await loadStudents();
@@ -428,4 +572,6 @@ studentTableBody.addEventListener("click", async event => {
 // START APPLICATION
 // =====================================
 
+updateAdminUI();
 loadStudents();
+
