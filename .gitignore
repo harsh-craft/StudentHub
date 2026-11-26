@@ -1,0 +1,18 @@
+# Compiled Windows programs
+*.exe
+*.dll
+*.obj
+*.o
+
+# Runtime database and temporary/backup files
+student.dat
+temp.dat
+student.bak
+
+# Editor / OS files
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

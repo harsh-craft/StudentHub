@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudentHub | Management Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <div class="logo-icon">S</div>
+                <div>
+                    <h2>StudentHub</h2>
+                    <span>Management System</span>
+                </div>
+            </div>
+
+            <div class="menu-label">MAIN MENU</div>
+
+            <nav>
+                <a href="#" class="nav-link active">
+                    <span>▦</span> Dashboard
+                </a>
+
+                <a href="#students" class="nav-link">
+                    <span>♙</span> Students
+                </a>
+
+                <a href="#about" class="nav-link">
+                    <span>ⓘ</span> About Project
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="storage-card">
+                    <span class="storage-dot"></span>
+                    <div>
+                        <strong>C File Storage</strong>
+                        <p>Local Database System</p>
+                    </div>
+                </div>
+            </div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Topbar -->
+            <header class="topbar">
+
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Welcome to your Student Database Management System.</p>
+                </div>
+
+                <div class="topbar-right">
+                    <span class="status-indicator"></span>
+                    <span>System Dashboard</span>
+                </div>
+
+            </header>
+
+
+            <!-- Dashboard Content -->
+            <section class="content">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Overview</h2>
+                        <p>Monitor and manage student information.</p>
+                    </div>
+
+                    <button class="primary-btn" id="addStudentBtn">
+                        + Add Student
+                    </button>
+                </div>
+
+
+                <!-- Statistics Cards -->
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-icon blue">♙</div>
+                        <p>Total Students</p>
+                        <h2 id="totalStudents">0</h2>
+                        <span>Registered records</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon purple">▤</div>
+                        <p>Total Branches</p>
+                        <h2 id="totalBranches">0</h2>
+                        <span>Academic departments</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon orange">▣</div>
+                        <p>Active Semesters</p>
+                        <h2 id="totalSemesters">0</h2>
+                        <span>Across all records</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon green">◈</div>
+                        <p>Database Status</p>
+                        <h2 id="databaseStatus">Checking</h2>
+                        <span>Connected to C backend</span>
+                    </div>
+
+                </div>
+
+
+                <!-- Student Records -->
+                <section class="student-section" id="students">
+
+                    <div class="table-heading">
+                        <div>
+                            <h2>Student Records</h2>
+                            <p>View and manage registered students.</p>
+                        </div>
+
+                        <button class="secondary-btn" id="refreshBtn">
+                            ↻ Refresh
+                        </button>
+                    </div>
+
+
+                    <!-- Search -->
+                    <div class="filter-bar">
+
+                        <input
+                            type="text"
+                            id="searchInput"
+                            placeholder="Search by name or roll number..."
+                        >
+
+                        <select id="branchFilter">
+                            <option value="">All Branches</option>
+                        </select>
+
+                        <select id="semesterFilter">
+                            <option value="">All Semesters</option>
+                            <option value="1">Semester 1</option>
+                            <option value="2">Semester 2</option>
+                            <option value="3">Semester 3</option>
+                            <option value="4">Semester 4</option>
+                            <option value="5">Semester 5</option>
+                            <option value="6">Semester 6</option>
+                            <option value="7">Semester 7</option>
+                            <option value="8">Semester 8</option>
+                        </select>
+
+                    </div>
+
+
+                    <!-- Table -->
+                    <div class="table-container">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ROLL NUMBER</th>
+                                    <th>STUDENT NAME</th>
+                                    <th>BRANCH</th>
+                                    <th>SEMESTER</th>
+                                    <th>CGPA</th>
+                                    <th>ACTIONS</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="studentTableBody">
+                                <tr>
+                                    <td colspan="6" class="loading-message">
+                                        Loading student records...
+                                    </td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div class="table-footer">
+                        <span id="recordCount">Showing 0 records</span>
+                        <span>Powered by C File Handling</span>
+                    </div>
+
+                </section>
+
+
+                <!-- About -->
+                <section class="about-section" id="about">
+
+                    <div>
+                        <h2>About the Project</h2>
+                        <p>
+                            A Student Database Management System developed
+                            using C programming and file handling.
+                            It connects a web-based dashboard with a C
+                            backend to manage student information.
+                        </p>
+                    </div>
+
+                    <div class="technology-tags">
+                        <span>C Language</span>
+                        <span>File Handling</span>
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>JavaScript</span>
+                    </div>
+
+                </section>
+
+                <footer>
+                    StudentHub © 2026 | Student Database Management System
+                </footer>
+
+            </section>
+
+        </main>
+
+    </div>
+
+        <!-- Student form modal (replaces browser prompt dialogs) -->
+        <div class="modal-overlay" id="studentModal" aria-hidden="true">
+            <section class="student-modal" role="dialog" aria-modal="true" aria-labelledby="studentModalTitle">
+                <div class="modal-heading">
+                    <div>
+                        <span class="modal-eyebrow">STUDENT RECORD</span>
+                        <h2 id="studentModalTitle">Add Student</h2>
+                        <p>Enter the student's academic details below.</p>
+                    </div>
+                    <button type="button" class="modal-close" id="closeStudentModal" aria-label="Close">&times;</button>
+                </div>
+                <form id="studentForm" novalidate>
+                    <div class="modal-form-grid">
+                        <label>Roll Number
+                            <input id="modalRollNo" name="rollNo" maxlength="19" placeholder="e.g. DEMO003" required>
+                        </label>
+                        <label>Student Name
+                            <input id="modalStudentName" name="name" maxlength="49" placeholder="Enter full name" required>
+                        </label>
+                        <label>Branch
+                            <input id="modalBranch" name="branch" maxlength="19" placeholder="e.g. CSE" required>
+                        </label>
+                        <label>Semester
+                            <select id="modalSemester" name="semester" required>
+                                <option value="1">Semester 1</option><option value="2">Semester 2</option>
+                                <option value="3">Semester 3</option><option value="4">Semester 4</option>
+                                <option value="5">Semester 5</option><option value="6">Semester 6</option>
+                                <option value="7">Semester 7</option><option value="8">Semester 8</option>
+                            </select>
+                        </label>
+                        <label class="modal-full">CGPA
+                            <input id="modalCgpa" name="cgpa" type="number" min="0" max="10" step="0.01" placeholder="0.00" required>
+                        </label>
+                    </div>
+                    <p class="modal-error" id="studentFormError" role="alert"></p>
+                    <div class="modal-actions">
+                        <button type="button" class="modal-cancel" id="cancelStudentModal">Cancel</button>
+                        <button type="submit" class="modal-save" id="saveStudentBtn">Save Student</button>
+                    </div>
+                </form>
+            </section>
+        </div>
+        <div class="toast" id="appToast" role="status" aria-live="polite"></div>
+
+</body>
+</html>
