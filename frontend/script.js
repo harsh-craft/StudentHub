@@ -3,8 +3,7 @@
 // STUDENT DATABASE MANAGEMENT SYSTEM
 // Frontend JavaScript
 // =====================================
-
-const API_URL = "http://localhost:3000/api";
+const API_URL = "https://studenthub-g2o7.onrender.com/api";
 
 // HTML Elements
 const totalStudents = document.getElementById("totalStudents");
