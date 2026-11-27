@@ -1,55 +1,139 @@
 # StudentHub – Student Database Management System
 
-A web-based student database dashboard built as an extension of a C file-handling project. The frontend is built with HTML, CSS and JavaScript; the backend is a C HTTP server using Winsock; student records are stored in a binary file named `student.dat`.
+A web-based Student Database Management System designed to manage student records efficiently with a simple, user-friendly dashboard and secure administrator access.
 
-## Features
+## 🌐 Live Demo
 
-- View student records and dashboard statistics
-- Search by student name or roll number
-- Filter by branch and semester
-- Add, edit and delete student records through the dashboard
-- Persist records in the local binary `student.dat` file
+**Website:** https://studenthub-app.harshmahour2007.workers.dev/
 
-## Technology stack
+**GitHub Repository:** https://github.com/harsh-craft/StudentHub
 
-- C with Winsock (Windows backend)
-- HTML, CSS and JavaScript (frontend)
-- Binary file handling (`student.dat`)
-- GCC / MinGW and Visual Studio Code
+## ✨ Features
 
-## Run locally on Windows
+- Admin Login and Logout
+- Add new student records
+- Edit existing student information
+- Delete student records
+- Search student records
+- Filter student records
+- View student statistics
+- Online database connectivity
+- Responsive dashboard interface
+- Secure admin-only database operations
 
-1. Install GCC/MinGW and make sure `gcc` is available in PowerShell.
-2. Open a terminal in this project directory (the directory containing `main.c`).
-3. Compile the backend:
+## 🛠️ Technologies Used
 
-   ```powershell
-   gcc main.c -o main.exe -lws2_32
-   ```
+| Technology | Purpose |
+|---|---|
+| HTML5 | Website structure |
+| CSS3 | Styling and design |
+| JavaScript | Frontend functionality |
+| Node.js | Backend server |
+| Express.js | REST API |
+| PostgreSQL | Database |
+| Neon | Cloud database hosting |
+| Render | Backend hosting |
+| Cloudflare | Frontend hosting |
+| Git & GitHub | Version control and source code |
 
-4. Start the backend:
+## 📁 Project Structure
 
-   ```powershell
-   .\main.exe
-   ```
+```text
+StudentHub/
+│
+├── frontend/
+│   ├── index.html
+│   ├── style.css
+│   └── script.js
+│
+├── server/
+│   ├── index.js
+│   ├── package.json
+│   └── package-lock.json
+│
+├── .gitignore
+└── README.md
+```
 
-5. In VS Code, open `frontend/index.html` with the Live Server extension. The current frontend is configured to call `http://localhost:8080/api`.
-6. Keep the C server terminal running while using the dashboard.
+## 🚀 Run Locally
 
-The server exposes these endpoints:
+### 1. Clone the repository
 
-- `GET /api/health`
-- `GET /api/students`
-- `POST /api/students`
-- `PUT /api/students`
-- `DELETE /api/students?rollNo=<roll-number>`
+```bash
+git clone https://github.com/harsh-craft/StudentHub.git
+```
 
-## Important hosting note
+### 2. Open the project
 
-This repository is the source code; GitHub Pages can host only the static frontend and cannot run this C/Winsock backend. The current C server binds to the loopback interface and the frontend calls `localhost`, so a GitHub Pages deployment by itself will **not** provide a working shared CRUD application. To make the full application usable by other people, deploy the C backend to a reachable Windows host or port/adapt the backend for a supported hosting environment, configure the frontend API URL and CORS for that deployed origin, and use persistent storage for `student.dat`.
+```bash
+cd StudentHub
+```
 
-Do not publish real student records or expose an unauthenticated public CRUD API containing personal information. Use synthetic demo records for a public demonstration and add authentication/authorization before allowing public writes.
+### 3. Install backend dependencies
 
-## Repository hygiene
+```bash
+cd server
+npm install
+```
 
-Generated executables, runtime database files, temporary files and backups are excluded by `.gitignore`. Keep a separate backup of any local `student.dat` file.
+### 4. Configure environment variables
+
+Create a `.env` file inside the `server` folder.
+
+Add:
+
+```env
+DATABASE_URL=your_neon_database_connection_string
+ADMIN_PASSWORD=your_admin_password
+JWT_SECRET=your_secure_random_secret
+FRONTEND_ORIGIN=http://127.0.0.1:5500
+PORT=3000
+```
+
+Never upload your `.env` file or share your secret credentials.
+
+### 5. Start the backend
+
+```bash
+npm start
+```
+
+### 6. Start the frontend
+
+Open `frontend/index.html` using VS Code Live Server.
+
+## 🗄️ Database
+
+StudentHub uses PostgreSQL hosted on Neon.
+
+Student records contain:
+
+- Roll Number
+- Student Name
+- Branch
+- Semester
+- CGPA
+
+## 🔐 Authentication
+
+The application includes administrator authentication using password verification and JWT-based authorization.
+
+Only authenticated administrators can add, edit, or delete student records.
+
+## ☁️ Deployment
+
+- Frontend: Cloudflare
+- Backend: Render
+- Database: Neon PostgreSQL
+
+**Free hosting note:** Free hosting services have usage limits. Render free services may sleep after inactivity, and Neon has free-tier database limits.
+
+## 👨‍💻 Developer
+
+**Project Name:** StudentHub  
+**Project Type:** Student Database Management System  
+**Repository:** https://github.com/harsh-craft/StudentHub
+
+---
+
+⭐ If you find this project useful, consider giving the repository a star!
